@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "gobln",
+      "camelcase": "Gobln",
+      "title": "Gobln",
+      "scope": "source.gobln",
+      "file-types": [
+        "gobln"
+      ],
+      "injection-regex": "^gobln$",
+      "class-name": "TreeSitterGobln"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Gobln grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "enji",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
