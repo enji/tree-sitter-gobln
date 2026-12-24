@@ -39,6 +39,16 @@
 (type_parameter
   name: (type_identifier) @local.definition.type)
 
+(mod_declaration) @local.scope
+(mod_declaration
+  name: (identifier) @local.definition)
+
+(effect_declaration
+  name: (type_identifier) @local.definition)
+
+(effect_declaration
+  body: (effect_body) @local.scope)
+
 ; Functions & Methods
 (function_declaration
   name: (identifier) @local.definition.function)

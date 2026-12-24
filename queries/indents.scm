@@ -23,6 +23,8 @@
   (tuple_pattern)
   (record_pattern)
   (interpolation)
+  (mod_body)
+  (effect_body)
 ] @indent.begin
 
 ; --- Clause / expression continuations ---
@@ -30,9 +32,11 @@
 [
   (let_statement)
   (type_declaration)
+  (effect_alias)
   (match_arm)
   (closure_expression)
   (closure_parameters)
+  (call_expression)
 ] @indent.begin
 
 ; --- Closing delimiters & branch tokens ---
@@ -52,6 +56,9 @@
   ";" @indent.end)
 
 (type_declaration
+  ";" @indent.end)
+
+(effect_alias
   ";" @indent.end)
 
 ; --- Comments & strings ---

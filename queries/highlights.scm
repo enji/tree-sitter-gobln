@@ -59,7 +59,12 @@
   "for"
   "derive"
   "with"
+  "mod"
 ] @keyword
+
+[
+ "builtin"
+] @keyword.modifier
 
 ; --- Punctuation & Operators ---
 
@@ -131,6 +136,17 @@
 (use_list
   (type_identifier) @type)
 
+(use_list 
+  "self" @module)
+
+"effect" @keyword
+
+(effect_declaration
+  name: (type_identifier) @type)
+
+(effect_operation
+  name: (identifier) @function.method)
+
 ; --- Types, Traits, Enums, Effects ---
 
 (type_declaration
@@ -191,7 +207,14 @@
   object: (field_expression
     field: (type_identifier) @type))
 
+; --- Mod --- 
+(mod_declaration
+  name: (identifier) @module)
+
 ; --- Functions & Methods ---
+
+(builtin_function_declaration
+  name: (identifier) @function.builtin)
 
 (function_declaration
   name: (identifier) @function)

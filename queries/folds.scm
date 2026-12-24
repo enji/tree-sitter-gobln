@@ -23,4 +23,6 @@
   (interpolation)
   (string_literal)
   (block_comment)
+  (mod_body)
+  (effect_body)
 ] @fold
