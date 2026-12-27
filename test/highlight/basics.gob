@@ -1,0 +1,127 @@
+    use std::math::{PI, TAU};
+//  ^^^ @keyword.import
+//      ^^^ @module
+//         ^^ @punctuation.delimiter
+//           ^^^^ @module
+//                 ^ @punctuation.bracket
+//                  ^^ @type
+//                      ^^^ @type
+
+    mod util {
+//  ^^^ @keyword
+//      ^^^^ @module
+        const EULER: f64 = 2.71828;
+//      ^^^^^ @keyword
+//            ^^^^^ @constant
+//                 ^ @punctuation.delimiter
+//                   ^^^ @type.builtin
+//                       ^ @operator
+//                         ^^^^^^^ @number.float
+//                                ^ @punctuation.delimiter
+        const LIMIT: usize = 10;
+//      ^^^^^ @keyword
+//            ^^^^^ @constant
+//                   ^^^^^ @type.builtin
+//                         ^ @operator
+//                           ^^ @number
+//                             ^ @punctuation.delimiter
+
+        type Pair = (left: i64, right: i64);
+//      ^^^^ @keyword.type
+//           ^^^^ @type.definition
+//                   ^^^^ @variable.member
+//                         ^^^ @type.builtin
+//                              ^^^^^ @variable.member
+
+        enum Kind {
+//      ^^^^ @keyword.type
+//           ^^^^ @type.definition
+            Other,
+//          ^^^^^ @constructor
+        }
+
+        fn helper(x: i64) -> i64 {
+//      ^^ @keyword.function
+//         ^^^^^^ @function
+//                ^ @variable.parameter
+//                   ^^^ @type.builtin
+//                        ^^ @operator
+            x
+        }
+    }
+
+    fn compute(x: i64) -> i64 {
+//  ^^ @keyword.function
+//     ^^^^^^^ @function
+//             ^ @variable.parameter
+//                     ^^ @operator
+        let range = 1..10;
+//      ^^^ @keyword
+//          ^^^^^ @variable
+//                ^ @operator
+//                  ^ @number
+//                   ^^ @operator
+//                     ^^ @number
+        let bits = ~x;
+//      ^^^ @keyword
+//          ^^^^ @variable
+//                 ^ @operator
+//                  ^ @variable
+        let value = x | 0;
+//      ^^^ @keyword
+//          ^^^^^ @variable
+//                  ^ @variable
+//                    ^ @operator
+//                      ^ @number
+        let shifted = x << 2;
+//      ^^^ @keyword
+//          ^^^^^^^ @variable
+//                    ^ @variable
+//                      ^^ @operator
+//                         ^ @number
+        let path = math::new[String]();
+//      ^^^ @keyword
+//          ^^^^ @variable
+//                 ^^^^ @variable
+//                     ^^ @punctuation.delimiter
+//                       ^^^ @variable
+//                          ^ @punctuation.bracket
+//                           ^^^^^^ @type
+//                                 ^ @punctuation.bracket
+        let dot = x.(util::helper)();
+//      ^^^ @keyword
+//          ^^^ @variable
+//                ^ @variable
+//                 ^ @punctuation.delimiter
+//                  ^ @punctuation.bracket
+//                   ^^^^ @module
+//                       ^^ @punctuation.delimiter
+//                         ^^^^^^ @function.call
+//                               ^ @punctuation.bracket
+        let kind = Kind::Other;
+//      ^^^ @keyword
+//          ^^^^ @variable
+//                 ^^^^ @type
+//                     ^^ @punctuation.delimiter
+//                       ^^^^^ @type
+        let pair = Pair(left: x, right: 0);
+//      ^^^ @keyword
+//          ^^^^ @variable
+//                 ^^^^ @constructor
+//                      ^^^^ @variable
+//                               ^^^^^ @variable
+//                                      ^ @number
+        let matched = match kind {
+//      ^^^ @keyword
+//          ^^^^^^^ @variable
+//                    ^^^^^ @keyword.conditional
+//                          ^^^^ @variable
+            Kind::Other -> 1,
+//          ^^^^ @type
+//              ^^ @punctuation.delimiter
+//                ^^^^^ @constructor
+//                      ^^ @operator
+//                         ^ @number
+        };
+        x
+    }

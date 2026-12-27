@@ -10,6 +10,7 @@
         "gob",
         "gobln"
       ],
+      "highlights": "queries/highlights.scm",
       "injection-regex": "^gobln$",
       "class-name": "TreeSitterGobln"
     }

@@ -1,0 +1,47 @@
+    use std::math::PI as P;
+//  ^^^ @keyword.import
+//      ^^^ @module
+//         ^^ @punctuation.delimiter
+//           ^^^^ @module
+//                 ^^ @type
+//                    ^^ @keyword.operator
+//                       ^ @type
+
+    const SOLAR_MASS: f64 = 4.0 * math::PI * math::PI;
+//  ^^^^^ @keyword
+//        ^^^^^^^^^^ @constant
+//                    ^^^ @type.builtin
+//                        ^ @operator
+//                          ^^^ @number.float
+//                              ^ @operator
+//                                ^^^^ @variable
+//                                    ^^ @punctuation.delimiter
+//                                      ^^ @type
+
+    fn paths(x: i64) -> i64 {
+//  ^^ @keyword.function
+//     ^^^^^ @function
+//           ^ @variable.parameter
+        let pq = PriorityQueue::new[String]();
+//      ^^^ @keyword
+//          ^^ @variable
+//               ^^^^^^^^^^^^^ @type
+//                            ^^ @punctuation.delimiter
+//                              ^^^ @variable
+//                                 ^ @punctuation.bracket
+//                                  ^^^^^^ @type
+//                                        ^ @punctuation.bracket
+        let vec = vec::new[i64]();
+//          ^^^ @variable
+//                   ^^ @punctuation.delimiter
+//                     ^^^ @variable
+//                         ^^^ @type.builtin
+        let dot = x.(util::helper)();
+//          ^^^ @variable
+//                ^ @variable
+//                 ^ @punctuation.delimiter
+//                   ^^^^ @module
+//                       ^^ @punctuation.delimiter
+//                         ^^^^^^ @function.call
+        x
+    }
