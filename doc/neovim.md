@@ -96,7 +96,7 @@ Add the following to your `init.lua` (or a dedicated module loaded on startup):
 -- Needed only if Neovim does not already recognize the file extension
 vim.filetype.add({
   extension = {
-    rs = "gobln",
+    gob = "gobln",
   },
 })
 
@@ -116,7 +116,7 @@ Restart Neovim after saving your configuration.
 
 ## 5. Verify the Installation
 
-Open a `.rs` file in Neovim and run the following commands:
+Open a `.gob` file in Neovim and run the following commands:
 
 1. Check overall Tree-sitter health:
 

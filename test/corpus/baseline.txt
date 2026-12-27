@@ -1,0 +1,450 @@
+================================================================================
+Functions, effects and string interpolation
+================================================================================
+
+fn main() with(Io) {
+  println("Hello, {fib(39)}!");
+}
+
+fn fib(n: u32) -> u32 {
+  if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (effect_clause
+      (type_path
+        (type_identifier)))
+    (block
+      (statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (literal
+                (string_literal
+                  (string_content)
+                  (interpolation
+                    (call_expression
+                      (identifier)
+                      (argument_list
+                        (literal
+                          (integer_literal)))))
+                  (string_content)))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (if_expression
+        (binary_expression
+          (identifier)
+          (literal
+            (integer_literal)))
+        (block
+          (identifier))
+        (block
+          (binary_expression
+            (call_expression
+              (identifier)
+              (argument_list
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (integer_literal)))))
+            (call_expression
+              (identifier)
+              (argument_list
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (integer_literal)))))))))))
+
+================================================================================
+Record types, effects and generic builtins
+================================================================================
+
+type CmdOutput = (
+  code: i32,
+  stdout: String,
+  stderr: String,
+) derive(Eq, Show);
+
+effect Shell {
+  fn run(program: String, args: Vec[String]) -> CmdOutput;
+}
+
+builtin fn len[K, V](m: Map[K, V]) -> usize;
+builtin fn new[K: Eq + Hash, V]() -> Map[K, V];
+
+---
+
+(source_file
+  (type_declaration
+    (type_identifier)
+    (tuple_type
+      (labeled_type_field
+        (identifier)
+        (primitive_type))
+      (labeled_type_field
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))))
+      (labeled_type_field
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (derive_clause
+      (type_identifier)
+      (type_identifier)))
+  (effect_declaration
+    (type_identifier)
+    (effect_body
+      (effect_operation
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier))))
+          (parameter
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier))
+              (type_arguments
+                (named_type
+                  (type_path
+                    (type_identifier)))))))
+        (named_type
+          (type_path
+            (type_identifier))))))
+  (builtin_function_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (type_identifier))
+      (type_parameter
+        (type_identifier)))
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (named_type
+              (type_path
+                (type_identifier)))
+            (named_type
+              (type_path
+                (type_identifier)))))))
+    (primitive_type))
+  (builtin_function_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (type_identifier)
+        (trait_bounds
+          (type_identifier)
+          (type_identifier)))
+      (type_parameter
+        (type_identifier)))
+    (parameter_list)
+    (named_type
+      (type_path
+        (type_identifier))
+      (type_arguments
+        (named_type
+          (type_path
+            (type_identifier)))
+        (named_type
+          (type_path
+            (type_identifier)))))))
+
+================================================================================
+Enums, impl blocks and match expressions
+================================================================================
+
+enum Attr {
+  Id(String),
+  Data(key: String, value: String),
+  OnClick(fn() -> () with(Html)),
+}
+
+impl Show for Path {
+  fn show(p: Path) -> String {
+    p.raw
+  }
+}
+
+fn pick(x: Option[i64]) -> i64 {
+  match x {
+    Some(v) -> v,
+    None -> default,
+  }
+}
+
+---
+
+(source_file
+  (enum_declaration
+    (type_identifier)
+    (enum_body
+      (enum_variant
+        (type_identifier)
+        (variant_fields
+          (named_type
+            (type_path
+              (type_identifier)))))
+      (enum_variant
+        (type_identifier)
+        (variant_fields
+          (labeled_type_field
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier))))
+          (labeled_type_field
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier))))))
+      (enum_variant
+        (type_identifier)
+        (variant_fields
+          (function_type
+            (tuple_type)
+            (effect_clause
+              (type_path
+                (type_identifier))))))))
+  (impl_declaration
+    (type_identifier)
+    (named_type
+      (type_path
+        (type_identifier)))
+    (impl_body
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier)))))
+        (named_type
+          (type_path
+            (type_identifier)))
+        (block
+          (field_expression
+            (identifier)
+            (identifier))))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (primitive_type)))))
+    (primitive_type)
+    (block
+      (match_expression
+        (identifier)
+        (match_block
+          (match_arm
+            (pattern
+              (variant_pattern
+                (constructor_path
+                  (type_identifier))
+                (pattern_arguments
+                  (identifier))))
+            (identifier))
+          (match_arm
+            (pattern
+              (variant_pattern
+                (constructor_path
+                  (type_identifier))))
+            (identifier)))))))
+
+================================================================================
+Expressions, closures and literals
+================================================================================
+
+fn f() -> i64 {
+  let x: i64 = 1_000;
+  let h = 0xFFu64;
+  let fl = 3.14f64;
+  let ch = '\n';
+  let b = true;
+  let t = (1, "two");
+  let r = (a: 1, b: 2);
+  let (p, q) = t;
+  let g = |a: i64, b: i64| a + b;
+  let v = !b;
+  let c = x as i32;
+  let d = maybe()?;
+  let arr = foo.bar;
+  let z = foo.bar(1);
+  t
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (primitive_type)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (primitive_type)
+          (literal
+            (integer_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (integer_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (float_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (char_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (boolean_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (tuple_expression
+            (literal
+              (integer_literal))
+            (literal
+              (string_literal
+                (string_content))))))
+      (statement
+        (let_statement
+          (identifier)
+          (record_expression
+            (labeled_field
+              (identifier)
+              (literal
+                (integer_literal)))
+            (labeled_field
+              (identifier)
+              (literal
+                (integer_literal))))))
+      (statement
+        (let_statement
+          (tuple_pattern
+            (identifier)
+            (identifier))
+          (identifier)))
+      (statement
+        (let_statement
+          (identifier)
+          (closure_expression
+            (closure_parameters
+              (closure_parameter
+                (identifier)
+                (primitive_type))
+              (closure_parameter
+                (identifier)
+                (primitive_type)))
+            (binary_expression
+              (identifier)
+              (identifier)))))
+      (statement
+        (let_statement
+          (identifier)
+          (unary_expression
+            (identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (as_expression
+            (identifier)
+            (primitive_type))))
+      (statement
+        (let_statement
+          (identifier)
+          (try_expression
+            (call_expression
+              (identifier)
+              (argument_list)))))
+      (statement
+        (let_statement
+          (identifier)
+          (field_expression
+            (identifier)
+            (identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (argument_list
+              (literal
+                (integer_literal))))))
+      (identifier))))
+
+================================================================================
+Comments and string escapes
+================================================================================
+
+//! Inner documentation comment.
+
+/// Outer documentation comment.
+fn greet(name: String) -> String {
+  // line comment
+  "hi {name}\n"
+}
+
+---
+
+(source_file
+  (line_comment)
+  (line_comment)
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (named_type
+      (type_path
+        (type_identifier)))
+    (block
+      (line_comment)
+      (literal
+        (string_literal
+          (string_content)
+          (interpolation
+            (identifier))
+          (escape_sequence))))))
