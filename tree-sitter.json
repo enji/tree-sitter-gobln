@@ -26,7 +26,7 @@
       }
     ],
     "links": {
-      "repository": "[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)",
+      "repository": "https://github.com/enji/tree-sitter-gobln",
       "funding": ""
     }
   },

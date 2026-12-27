@@ -5,7 +5,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln).git"
+    "url": "git+https://github.com/enji/tree-sitter-gobln.git"
   },
   "funding": "",
   "license": "MIT",

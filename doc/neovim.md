@@ -13,7 +13,7 @@ This guide covers installing this parser and its highlight queries manually usin
 ## 1. Clone the Repository
 
 ```sh
-git clone [https://github.com/enji/tree-sitter-gobln.git](https://github.com/enji/tree-sitter-gobln.git)
+git clone https://github.com/enji/tree-sitter-gobln.git
 cd tree-sitter-gobln
 ```
 
@@ -183,4 +183,9 @@ Then remove the Lua configuration snippet added in Step 4.
   :lua print(vim.inspect(vim.api.nvim_get_runtime_file("queries/gobln/highlights.scm", true)))
   ```
 
-  If this returns `{}`, verify your symlink or copy at `$NVIM_SITE/queries/gobln/highlights.scm`.  - **Missing symbol or linker errors during manual compilation:** Check whether `src/scanner.c` exists in the repository and include it alongside `src/parser.c` in your `cc` command.  - **Conflict with a bundled parser:** If Neovim ships a parser with the same name (for example, under `$VIMRUNTIME/parser/`), check the runtimepath lookup order in Step 5 to ensure your `site/parser/gobln.so` is listed first.
+  If this returns `{}`, verify your symlink or copy at `$NVIM_SITE/queries/gobln/highlights.scm`.
+
+- **Missing symbol or linker errors during manual compilation:** Check whether `src/scanner.c` exists in the repository and include it alongside `src/parser.c` in your `cc` command.
+
+- **Conflict with a bundled parser:** If Neovim ships a parser with the same name (for example, under `$VIMRUNTIME/parser/`), check the runtimepath lookup order in Step 5 to ensure your `site/parser/gobln.so` is listed first.
+

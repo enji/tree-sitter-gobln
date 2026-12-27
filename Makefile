@@ -1,5 +1,5 @@
 LANGUAGE_NAME := tree-sitter-gobln
-HOMEPAGE_URL := [https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)
+HOMEPAGE_URL := https://github.com/enji/tree-sitter-gobln
 VERSION := 0.1.0
 
 # repository

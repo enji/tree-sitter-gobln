@@ -7,7 +7,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["incremental", "parsing", "tree-sitter", "gobln"]
 categories = ["parser-implementations", "parsing", "text-editors"]
-repository = "[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)"
+repository = "https://github.com/enji/tree-sitter-gobln"
 edition = "2021"
 autoexamples = false
 
