@@ -180,7 +180,8 @@
   name: (type_identifier) @type.definition)
 
 (const_declaration
-  name: (type_identifier) @constant)
+  name: (type_identifier) @constant
+  (#set! priority 101))
 
 (enum_declaration
   name: (type_identifier) @type.definition)

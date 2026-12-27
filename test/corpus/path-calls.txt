@@ -1,0 +1,242 @@
+================================================================================
+Generic and numeric path calls parse as type arguments
+================================================================================
+
+fn probe() {
+  let a = PriorityQueue::new[String]();
+  let b = array::from_vec[3](xs);
+  let c = vec::new[i64]();
+  let d = deque::new[Option[String]]();
+  let e = x.require_pos[String](sub, "file");
+  let f = arr[0];
+  let g = x[()];
+  let h = a[b::C];
+  let i = Foo[Bar];
+  let j = map::new[String, Vec[String]]();
+  let k = mod::fns[0](1);
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (type_identifier)
+              (identifier))
+            (type_arguments
+              (named_type
+                (type_path
+                  (type_identifier))))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (integer_literal))
+            (argument_list
+              (identifier)))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (primitive_type))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (named_type
+                (type_path
+                  (type_identifier))
+                (type_arguments
+                  (named_type
+                    (type_path
+                      (type_identifier))))))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (field_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (named_type
+                (type_path
+                  (type_identifier))))
+            (argument_list
+              (identifier)
+              (literal
+                (string_literal
+                  (string_content)))))))
+      (statement
+        (let_statement
+          (identifier)
+          (index_expression
+            (identifier)
+            (literal
+              (integer_literal)))))
+      (statement
+        (let_statement
+          (identifier)
+          (index_expression
+            (identifier)
+            (unit_expression))))
+      (statement
+        (let_statement
+          (identifier)
+          (index_expression
+            (identifier)
+            (path_expression
+              (identifier)
+              (type_identifier)))))
+      (statement
+        (let_statement
+          (identifier)
+          (index_expression
+            (type_identifier)
+            (type_identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (named_type
+                (type_path
+                  (type_identifier)))
+              (named_type
+                (type_path
+                  (type_identifier))
+                (type_arguments
+                  (named_type
+                    (type_path
+                      (type_identifier))))))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (integer_literal))
+            (argument_list
+              (literal
+                (integer_literal)))))))))
+
+================================================================================
+Const declarations and qualified :: path references
+================================================================================
+
+use std::math::PI as P;
+
+const PI: f64 = 3.14159265358979323846;
+const LIMIT: usize = 10;
+const SOLAR_MASS: f64 = 4.0 * math::PI * math::PI;
+
+fn paths(x: i64) -> i64 {
+  let a = std::math::PI;
+  let b = ErrorKind::Other;
+  let c = 16u32.(math::leading_zeros)();
+  let d = PriorityQueue::new[i64]();
+  P + x
+}
+
+---
+
+(source_file
+  (use_declaration
+    (identifier)
+    (identifier)
+    (type_identifier)
+    (type_identifier))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (literal
+      (float_literal)))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (literal
+      (integer_literal)))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (binary_expression
+      (binary_expression
+        (literal
+          (float_literal))
+        (path_expression
+          (identifier)
+          (type_identifier)))
+      (path_expression
+        (identifier)
+        (type_identifier))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (path_expression
+            (identifier)
+            (identifier)
+            (type_identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (path_expression
+            (type_identifier)
+            (type_identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (qualified_dot_call_expression
+            (literal
+              (integer_literal))
+            (module_path
+              (identifier)
+              (identifier))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (type_identifier)
+              (identifier))
+            (type_arguments
+              (primitive_type))
+            (argument_list))))
+      (binary_expression
+        (type_identifier)
+        (identifier)))))

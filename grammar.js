@@ -332,12 +332,17 @@ export default grammar({
 
     trait_bounds: $ => sep1($.type_identifier, '+'),
 
-    type_arguments: $ => seq(
+    // Prefer interpreting `path::fn[T](...)` / `path::fn[3](...)` as a call with
+    // type arguments over an index expression whose result is called. The
+    // dynamic precedence resolves the `[type_arguments, literal]` and
+    // `[type_path, path_expression]` GLR conflicts in favor of the generic call
+    // when a `(` follows the closing bracket.
+    type_arguments: $ => prec.dynamic(1, seq(
       '[',
       commaSep1(choice($._type, $.integer_literal)),
       optional(','),
       ']',
-    ),
+    )),
 
     // --- Types ---
 
