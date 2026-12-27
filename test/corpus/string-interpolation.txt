@@ -1,0 +1,175 @@
+================================================================================
+Brace escapes and raw quotes inside string interpolation
+================================================================================
+
+fn strings(x: i64, xs: Vec[String], a: String, o: CmdOutput) -> String {
+  let a1 = "${{AUDIT_DROP:-unset}}";
+  let a2 = "{{literal}}";
+  let a3 = "\{literal\}";
+  let a4 = "a}}b";
+  let a5 = "{{{x}}}";
+  let a6 = "{{ {x} }}";
+  let b1 = "{string::join(xs, "\n")}\n";
+  let b2 = "eq={a == "\u{FFFD}\u{FFFD}"}";
+  let b3 = "{string::join(xs, r"a\b")}";
+  let b4 = "{'x'}";
+  let b5 = "{if x > 0 { "pos" } else { "neg" }}";
+  b1
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (named_type
+              (type_path
+                (type_identifier))))))
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))))
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (named_type
+      (type_path
+        (type_identifier)))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (string_content)
+              (escape_sequence)
+              (string_content)
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (escape_sequence)
+              (string_content)
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (escape_sequence)
+              (string_content)
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (string_content)
+              (escape_sequence)
+              (string_content)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (escape_sequence)
+              (interpolation
+                (identifier))
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (escape_sequence)
+              (string_content)
+              (interpolation
+                (identifier))
+              (string_content)
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (interpolation
+                (call_expression
+                  (path_expression
+                    (identifier)
+                    (identifier))
+                  (argument_list
+                    (identifier)
+                    (literal
+                      (string_literal
+                        (escape_sequence))))))
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (string_content)
+              (interpolation
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (string_literal
+                      (escape_sequence)
+                      (escape_sequence)))))))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (interpolation
+                (call_expression
+                  (path_expression
+                    (identifier)
+                    (identifier))
+                  (argument_list
+                    (identifier)
+                    (literal
+                      (raw_string_literal)))))))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (interpolation
+                (literal
+                  (char_literal)))))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (interpolation
+                (if_expression
+                  (binary_expression
+                    (identifier)
+                    (literal
+                      (integer_literal)))
+                  (block
+                    (literal
+                      (string_literal
+                        (string_content))))
+                  (block
+                    (literal
+                      (string_literal
+                        (string_content))))))))))
+      (identifier))))

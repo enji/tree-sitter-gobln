@@ -414,7 +414,7 @@ export default grammar({
     block: $ => seq(
       '{',
       repeat($.statement),
-      optional(field('tail', $._expression)),
+      optional(field('tail', choice($._expression, $.return_expression))),
       '}',
     ),
 
@@ -515,7 +515,14 @@ export default grammar({
       field('pattern', $.pattern),
       optional(seq('if', field('guard', $._expression))),
       '->',
-      field('value', $._expression),
+      field('value', choice($._expression, $.return_expression)),
+    ),
+
+    // `return` / `return expr` without a trailing semicolon, for match arm bodies.
+    // A bare `return` ends before `,` or `}` because those cannot start an expression.
+    return_expression: $ => seq(
+      'return',
+      optional(field('value', $._expression)),
     ),
 
     handle_expression: $ => seq(
@@ -841,15 +848,20 @@ export default grammar({
       '"',
     ),
 
-    string_content: $ => token.immediate(prec(1, /[^"\\{]+/)),
+    string_content: $ => token.immediate(prec(1, /[^"\\{}]+/)),
 
-    escape_sequence: $ => token.immediate(seq(
-      '\\',
-      choice(
-        /["'\\nrt0{}]/,
-        /x[0-9a-fA-F]{2}/,
-        /u\{[0-9a-fA-F_]+\}/,
+    // Backslash escapes (`\{`, `\}`, ...) plus the brace escapes `{{` and `}}`.
+    escape_sequence: $ => token.immediate(choice(
+      seq(
+        '\\',
+        choice(
+          /["'\\nrt0{}]/,
+          /x[0-9a-fA-F]{2}/,
+          /u\{[0-9a-fA-F_]+\}/,
+        ),
       ),
+      '{{',
+      '}}',
     )),
 
     interpolation: $ => seq(
@@ -873,7 +885,7 @@ export default grammar({
       '"""',
     ),
 
-    multiline_string_content: $ => token.immediate(prec(1, /[^"\\{]+/)),
+    multiline_string_content: $ => token.immediate(prec(1, /[^"\\{}]+/)),
 
     // Raw multiline strings (`r"""..."""`) with no escapes or interpolation.
     raw_multiline_string_literal: $ => seq(

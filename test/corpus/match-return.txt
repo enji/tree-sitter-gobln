@@ -1,0 +1,151 @@
+================================================================================
+Bare return expressions in match arms
+================================================================================
+
+fn classify(x: Option[i64], err: Result[i64, String]) -> Result[i64, String] {
+  let a = match x {
+    Some(v) -> return v,
+    None -> return,
+  };
+  let b = match x {
+    Some(v) -> { return v },
+    None -> { return },
+  };
+  let c = match x {
+    Some(v) -> return v,
+    None -> return
+  };
+  match err {
+    Err(e) -> return Err(cmdopt::to_error(e)),
+    Ok(v) -> Ok(v),
+  }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (primitive_type))))
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (primitive_type)
+            (named_type
+              (type_path
+                (type_identifier)))))))
+    (named_type
+      (type_path
+        (type_identifier))
+      (type_arguments
+        (primitive_type)
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (match_expression
+            (identifier)
+            (match_block
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))
+                    (pattern_arguments
+                      (identifier))))
+                (return_expression
+                  (identifier)))
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))))
+                (return_expression))))))
+      (statement
+        (let_statement
+          (identifier)
+          (match_expression
+            (identifier)
+            (match_block
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))
+                    (pattern_arguments
+                      (identifier))))
+                (block
+                  (return_expression
+                    (identifier))))
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))))
+                (block
+                  (return_expression)))))))
+      (statement
+        (let_statement
+          (identifier)
+          (match_expression
+            (identifier)
+            (match_block
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))
+                    (pattern_arguments
+                      (identifier))))
+                (return_expression
+                  (identifier)))
+              (match_arm
+                (pattern
+                  (variant_pattern
+                    (constructor_path
+                      (type_identifier))))
+                (return_expression))))))
+      (match_expression
+        (identifier)
+        (match_block
+          (match_arm
+            (pattern
+              (variant_pattern
+                (constructor_path
+                  (type_identifier))
+                (pattern_arguments
+                  (identifier))))
+            (return_expression
+              (call_expression
+                (type_identifier)
+                (argument_list
+                  (call_expression
+                    (path_expression
+                      (identifier)
+                      (identifier))
+                    (argument_list
+                      (identifier)))))))
+          (match_arm
+            (pattern
+              (variant_pattern
+                (constructor_path
+                  (type_identifier))
+                (pattern_arguments
+                  (identifier))))
+            (call_expression
+              (type_identifier)
+              (argument_list
+                (identifier)))))))))
