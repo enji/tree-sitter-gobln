@@ -1,0 +1,153 @@
+================================================================================
+Conflict guard: generic path call vs index expression
+================================================================================
+
+fn check_generic_calls(xs: Vec[i64]) {
+  let pq = PriorityQueue::new[String]();
+  let v = vec::new[String]();
+  let a = array::from_vec[3](xs);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        pattern: (identifier)
+        type: (named_type
+          name: (type_path
+            (type_identifier))
+          type_arguments: (type_arguments
+            (primitive_type)))))
+    body: (block
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (call_expression
+            function: (path_expression
+              (type_identifier)
+              (identifier))
+            type_arguments: (type_arguments
+              (named_type
+                name: (type_path
+                  (type_identifier))))
+            arguments: (argument_list))))
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (call_expression
+            function: (path_expression
+              (identifier)
+              (identifier))
+            type_arguments: (type_arguments
+              (named_type
+                name: (type_path
+                  (type_identifier))))
+            arguments: (argument_list))))
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (call_expression
+            function: (path_expression
+              (identifier)
+              (identifier))
+            type_arguments: (type_arguments
+              (integer_literal))
+            arguments: (argument_list
+              (identifier))))))))
+
+================================================================================
+Conflict guard: unit type argument vs unit index expression
+================================================================================
+
+fn check_unit_brackets(x: Vec[i64]) {
+  let s: Step[()] = Step();
+  let y = x[()];
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        pattern: (identifier)
+        type: (named_type
+          name: (type_path
+            (type_identifier))
+          type_arguments: (type_arguments
+            (primitive_type)))))
+    body: (block
+      (statement
+        (let_statement
+          pattern: (identifier)
+          type: (named_type
+            name: (type_path
+              (type_identifier))
+            type_arguments: (type_arguments
+              (tuple_type)))
+          value: (call_expression
+            function: (type_identifier)
+            arguments: (argument_list))))
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (index_expression
+            object: (identifier)
+            index: (unit_expression)))))))
+
+================================================================================
+Conflict guard: index expressions with literal, path, and type identifier
+================================================================================
+
+fn check_index_forms(arr: Vec[i64], a: Vec[i64]) {
+  let n = arr[0];
+  let p = a[b::C];
+  let t = Foo[Bar];
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter
+        pattern: (identifier)
+        type: (named_type
+          name: (type_path
+            (type_identifier))
+          type_arguments: (type_arguments
+            (primitive_type))))
+      (parameter
+        pattern: (identifier)
+        type: (named_type
+          name: (type_path
+            (type_identifier))
+          type_arguments: (type_arguments
+            (primitive_type)))))
+    body: (block
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (index_expression
+            object: (identifier)
+            index: (literal
+              (integer_literal)))))
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (index_expression
+            object: (identifier)
+            index: (path_expression
+              (identifier)
+              (type_identifier)))))
+      (statement
+        (let_statement
+          pattern: (identifier)
+          value: (index_expression
+            object: (type_identifier)
+            index: (type_identifier)))))))
