@@ -23,6 +23,21 @@
 (string_content) @string
 (escape_sequence) @string.escape
 
+(raw_string_literal) @string
+
+(multiline_string_literal
+  "\"\"\"" @string)
+
+(multiline_string_content) @string
+
+(raw_multiline_string_literal
+  "r\"\"\"" @string)
+
+(raw_multiline_string_literal
+  "\"\"\"" @string)
+
+(raw_multiline_string_content) @string
+
 ; --- Literals ---
 
 (boolean_literal) @boolean

@@ -3844,6 +3844,18 @@
           "named": true
         },
         {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
+          "type": "raw_multiline_string_literal",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
+          "named": true
+        },
+        {
           "type": "string_literal",
           "named": true
         }
@@ -3876,6 +3888,18 @@
         },
         {
           "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "multiline_string_literal",
+          "named": true
+        },
+        {
+          "type": "raw_multiline_string_literal",
+          "named": true
+        },
+        {
+          "type": "raw_string_literal",
           "named": true
         },
         {
@@ -4337,6 +4361,34 @@
         },
         {
           "type": "type_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "multiline_string_content",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "multiline_string_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "multiline_string_content",
           "named": true
         }
       ]
@@ -5275,6 +5327,21 @@
     }
   },
   {
+    "type": "raw_multiline_string_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "raw_multiline_string_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "record_expression",
     "named": true,
     "fields": {},
@@ -5502,6 +5569,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "string_content",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "string_literal",
@@ -6374,6 +6446,10 @@
     "named": false
   },
   {
+    "type": "\"\"\"",
+    "named": false
+  },
+  {
     "type": "%",
     "named": false
   },
@@ -6632,6 +6708,18 @@
     "named": false
   },
   {
+    "type": "r\"\"\"",
+    "named": false
+  },
+  {
+    "type": "raw_multiline_string_content",
+    "named": true
+  },
+  {
+    "type": "raw_string_literal",
+    "named": true
+  },
+  {
     "type": "requires",
     "named": false
   },
@@ -6645,10 +6733,6 @@
   },
   {
     "type": "self_type",
-    "named": true
-  },
-  {
-    "type": "string_content",
     "named": true
   },
   {

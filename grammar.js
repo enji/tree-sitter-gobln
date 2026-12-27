@@ -723,6 +723,9 @@ export default grammar({
       $.byte_literal,
       $.boolean_literal,
       $.string_literal,
+      $.raw_string_literal,
+      $.multiline_string_literal,
+      $.raw_multiline_string_literal,
       seq('-', choice($.integer_literal, $.float_literal)),
     ),
 
@@ -776,6 +779,9 @@ export default grammar({
       $.byte_literal,
       $.boolean_literal,
       $.string_literal,
+      $.raw_string_literal,
+      $.multiline_string_literal,
+      $.raw_multiline_string_literal,
     ),
 
     integer_literal: $ => token(seq(
@@ -848,6 +854,35 @@ export default grammar({
       $._expression,
       '}',
     ),
+
+    // Raw single-line strings: `r"..."` with no escapes or interpolation.
+    raw_string_literal: $ => token(seq('r"', /[^"\r\n]*/, '"')),
+
+    // Multiline strings (`"""..."""`), including embedded quotes and escapes.
+    multiline_string_literal: $ => seq(
+      '"""',
+      repeat(choice(
+        $.multiline_string_content,
+        '"',
+        $.escape_sequence,
+        $.interpolation,
+      )),
+      '"""',
+    ),
+
+    multiline_string_content: $ => token.immediate(prec(1, /[^"\\{]+/)),
+
+    // Raw multiline strings (`r"""..."""`) with no escapes or interpolation.
+    raw_multiline_string_literal: $ => seq(
+      'r"""',
+      repeat(choice(
+        $.raw_multiline_string_content,
+        '"',
+      )),
+      '"""',
+    ),
+
+    raw_multiline_string_content: $ => token.immediate(prec(1, /[^"]+/)),
 
     // --- Identifiers & Comments ---
 

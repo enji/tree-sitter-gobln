@@ -22,6 +22,8 @@
   (closure_parameters)
   (interpolation)
   (string_literal)
+  (multiline_string_literal)
+  (raw_multiline_string_literal)
   (block_comment)
   (mod_body)
   (effect_body)

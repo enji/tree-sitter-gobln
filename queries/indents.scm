@@ -83,6 +83,8 @@
 
 [
   (string_content)
+  (multiline_string_content)
+  (raw_multiline_string_content)
   (escape_sequence)
 ] @indent.ignore
 

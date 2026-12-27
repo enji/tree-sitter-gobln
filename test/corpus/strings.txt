@@ -1,0 +1,63 @@
+================================================================================
+Raw strings and multiline strings
+================================================================================
+
+fn strings(x: i64) {
+  let raw = r"raw \n {not} text";
+  let normal = "normal {x}\n";
+  let multi = """
+line one
+line two with "quotes" and ""double""
+{x}
+""";
+  let raw_multi = r"""
+raw line
+"quoted" text {not_interp} \n
+""";
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (raw_string_literal))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (string_literal
+              (string_content)
+              (interpolation
+                (identifier))
+              (escape_sequence)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (multiline_string_literal
+              (multiline_string_content)
+              (multiline_string_content)
+              (multiline_string_content)
+              (multiline_string_content)
+              (multiline_string_content)
+              (interpolation
+                (identifier))
+              (multiline_string_content)))))
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (raw_multiline_string_literal
+              (raw_multiline_string_content)
+              (raw_multiline_string_content)
+              (raw_multiline_string_content))))))))
