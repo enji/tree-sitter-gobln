@@ -9,6 +9,8 @@
   (closure_expression)
   (block)
   (match_arm)
+  (trait_declaration)
+  (handler_arm)
 ] @local.scope
 
 ; --- Definitions ---
@@ -20,6 +22,12 @@
 (use_declaration
   name: (type_identifier) @local.definition.import)
 
+(use_declaration
+  alias: (identifier) @local.definition.import)
+
+(use_declaration
+  alias: (type_identifier) @local.definition.import)
+
 (use_list
   (identifier) @local.definition.import)
 
@@ -29,6 +37,12 @@
 ; Types, Enums, Variants, Type Parameters
 (type_declaration
   name: (type_identifier) @local.definition.type)
+
+(trait_declaration
+  name: (type_identifier) @local.definition.type)
+
+(const_declaration
+  name: (type_identifier) @local.definition.constant)
 
 (enum_declaration
   name: (type_identifier) @local.definition.type)
@@ -52,6 +66,13 @@
 ; Functions & Methods
 (function_declaration
   name: (identifier) @local.definition.function)
+
+(function_signature
+  name: (identifier) @local.definition.function)
+
+(handler_arm
+  parameters: (handler_parameters
+    (identifier) @local.definition.parameter))
 
 ; Parameters (parameter / closure_parameter inline hidden _simple_pattern)
 (parameter

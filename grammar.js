@@ -76,6 +76,7 @@ export default grammar({
       $.builtin_function_declaration,
       $.trait_declaration,
       $.function_declaration,
+      $.const_declaration,
       $.type_declaration,
       $.enum_declaration,
       $.impl_declaration,
@@ -224,6 +225,16 @@ export default grammar({
     contract_clause: $ => seq(
       choice('requires', 'ensures'),
       field('condition', $._expression),
+    ),
+
+    const_declaration: $ => seq(
+      'const',
+      field('name', $.type_identifier),
+      ':',
+      field('type', $._type),
+      '=',
+      field('value', $._expression),
+      ';',
     ),
 
     parameter_list: $ => seq(

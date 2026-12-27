@@ -25,15 +25,21 @@
   (interpolation)
   (mod_body)
   (effect_body)
+  (trait_body)
+  (handler_block)
+  (handler_parameters)
+  (extern_declaration)
 ] @indent.begin
 
 ; --- Clause / expression continuations ---
 
 [
   (let_statement)
+  (const_declaration)
   (type_declaration)
   (effect_alias)
   (match_arm)
+  (handler_arm)
   (closure_expression)
   (closure_parameters)
   (call_expression)
@@ -53,6 +59,9 @@
   "|" @indent.branch @indent.end .)
 
 (let_statement
+  ";" @indent.end)
+
+(const_declaration
   ";" @indent.end)
 
 (type_declaration

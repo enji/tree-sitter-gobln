@@ -25,4 +25,8 @@
   (block_comment)
   (mod_body)
   (effect_body)
+  (trait_body)
+  (handler_block)
+  (handler_parameters)
+  (extern_declaration)
 ] @fold

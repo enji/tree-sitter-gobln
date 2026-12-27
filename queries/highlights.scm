@@ -29,6 +29,7 @@
 (integer_literal) @number
 (float_literal) @number.float
 (char_literal) @character
+(byte_literal) @character
 
 ; --- Identifiers & Types (general fallbacks; overridden below) ---
 
@@ -55,11 +56,19 @@
 
 [
   "let"
+  "const"
   "impl"
   "for"
   "derive"
   "with"
   "mod"
+  "trait"
+  "extern"
+  "test"
+  "return"
+  "requires"
+  "ensures"
+  "handle"
 ] @keyword
 
 [
@@ -70,6 +79,7 @@
 
 [
   "."
+  "::"
   ","
   ";"
   ":"
@@ -101,12 +111,20 @@
   "&&"
   "||"
   "|"
+  "&"
+  "^"
+  "<<"
+  ">>"
+  "~"
+  ".."
+  "..="
   "?"
   "->"
 ] @operator
 
 ; Override punctuation/operator tokens inside specific constructs
 (bottom_type) @type.builtin
+(self_type) @type.builtin
 (wildcard_pattern) @variable.builtin
 
 (closure_parameters
@@ -130,6 +148,12 @@
 (use_declaration
   name: (type_identifier) @type)
 
+(use_declaration
+  alias: (identifier) @module)
+
+(use_declaration
+  alias: (type_identifier) @type)
+
 (use_list
   (identifier) @module)
 
@@ -151,6 +175,12 @@
 
 (type_declaration
   name: (type_identifier) @type.definition)
+
+(trait_declaration
+  name: (type_identifier) @type.definition)
+
+(const_declaration
+  name: (type_identifier) @constant)
 
 (enum_declaration
   name: (type_identifier) @type.definition)
@@ -182,7 +212,10 @@
 (constructor_path
   (type_identifier) @type
   .
-  "."
+  [
+    "."
+    "::"
+  ]
   .
   (type_identifier))
 

@@ -1,0 +1,581 @@
+================================================================================
+Qualified :: paths and const declarations
+================================================================================
+
+use std::io;
+use std::collections::bitset::{self, BitSet};
+use std::math::PI as P;
+
+const PI: f64 = 3.14159265358979323846;
+const EULER_ASSETS: Path = path::new("playground/euler_assets");
+const SOLAR_MASS: f64 = 4.0 * math::PI * math::PI;
+
+fn f(x: i64) -> i64 {
+  let a = ErrorKind::Other;
+  let b = std::math::PI;
+  let c = vec::new[i64]();
+  let d = 16u32.(math::leading_zeros)();
+  let e: std::collections::bitset::BitSet = bitset::new(1usize);
+  P + x
+}
+
+---
+
+(source_file
+  (use_declaration
+    (identifier)
+    (identifier))
+  (use_declaration
+    (identifier)
+    (identifier)
+    (identifier)
+    (use_list
+      (type_identifier)))
+  (use_declaration
+    (identifier)
+    (identifier)
+    (type_identifier)
+    (type_identifier))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (literal
+      (float_literal)))
+  (const_declaration
+    (type_identifier)
+    (named_type
+      (type_path
+        (type_identifier)))
+    (call_expression
+      (path_expression
+        (identifier)
+        (identifier))
+      (argument_list
+        (literal
+          (string_literal
+            (string_content))))))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (binary_expression
+      (binary_expression
+        (literal
+          (float_literal))
+        (path_expression
+          (identifier)
+          (type_identifier)))
+      (path_expression
+        (identifier)
+        (type_identifier))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (path_expression
+            (type_identifier)
+            (type_identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (path_expression
+            (identifier)
+            (identifier)
+            (type_identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (type_arguments
+              (primitive_type))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (qualified_dot_call_expression
+            (literal
+              (integer_literal))
+            (module_path
+              (identifier)
+              (identifier))
+            (argument_list))))
+      (statement
+        (let_statement
+          (identifier)
+          (named_type
+            (type_path
+              (identifier)
+              (identifier)
+              (identifier)
+              (type_identifier)))
+          (call_expression
+            (path_expression
+              (identifier)
+              (identifier))
+            (argument_list
+              (literal
+                (integer_literal))))))
+      (binary_expression
+        (type_identifier)
+        (identifier)))))
+
+================================================================================
+Bitwise operators, ranges, arrays and indexing
+================================================================================
+
+fn ops(a: u64, b: u64) -> u64 {
+  let x = (a & b) | (a << 1u64) ^ (b >> 2u64);
+  let y = ~0u64;
+  let r1 = 0..n;
+  let r2 = 1..=3;
+  (x ^ y) + (r1.count() as u64) + (r2.count() as u64)
+}
+
+fn idx(xs: Vec[i64], i: usize) -> i64 {
+  let arr = [10, 20, 30];
+  xs[i] + arr[0]
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (binary_expression
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (identifier)))
+            (binary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (integer_literal))))
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (literal
+                    (integer_literal))))))))
+      (statement
+        (let_statement
+          (identifier)
+          (unary_expression
+            (literal
+              (integer_literal)))))
+      (statement
+        (let_statement
+          (identifier)
+          (range_expression
+            (literal
+              (integer_literal))
+            (identifier))))
+      (statement
+        (let_statement
+          (identifier)
+          (range_inclusive_expression
+            (literal
+              (integer_literal))
+            (literal
+              (integer_literal)))))
+      (binary_expression
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression
+              (identifier)
+              (identifier)))
+          (parenthesized_expression
+            (as_expression
+              (call_expression
+                (field_expression
+                  (identifier)
+                  (identifier))
+                (argument_list))
+              (primitive_type))))
+        (parenthesized_expression
+          (as_expression
+            (call_expression
+              (field_expression
+                (identifier)
+                (identifier))
+              (argument_list))
+            (primitive_type))))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (primitive_type))))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (array_expression
+            (literal
+              (integer_literal))
+            (literal
+              (integer_literal))
+            (literal
+              (integer_literal)))))
+      (binary_expression
+        (index_expression
+          (identifier)
+          (identifier))
+        (index_expression
+          (identifier)
+          (literal
+            (integer_literal)))))))
+
+================================================================================
+Enums, traits, extern, contracts, handle, return and test declarations
+================================================================================
+
+enum ErrorKind derive(Eq, Show) {
+  NotFound,
+  Other,
+}
+
+builtin trait Eq {
+  fn eq(a: Self, b: Self) -> bool;
+}
+
+extern "C" {
+  fn gob_get_live_allocs() -> i64;
+}
+
+type Error = (
+  kind: ErrorKind,
+  message: String,
+  cause: Option[String] = None,
+);
+
+fn cwd() -> String with(Sys, Failed[Error])
+  requires true
+{
+  let b = b'/';
+  b as i32 as u8 as i32
+}
+
+fn with_cause(message: String, cause: String) -> Error {
+  Error(kind: ErrorKind::Other, message: message, cause: Some(cause))
+}
+
+fn early(n: i64) -> i64 {
+  if n <= 0 { return 0; }
+  n
+}
+
+fn handled(orig: Vec[i64]) -> Vec[i64] {
+  let updated = handle {
+    vec::update(orig, 1, |x| x)
+  } {
+    Audit::log(v) -> {
+      resume(())
+    },
+  };
+  updated
+}
+
+test "probe" {
+  assert(true);
+}
+
+---
+
+(source_file
+  (enum_declaration
+    (type_identifier)
+    (derive_clause
+      (type_identifier)
+      (type_identifier))
+    (enum_body
+      (enum_variant
+        (type_identifier))
+      (enum_variant
+        (type_identifier))))
+  (trait_declaration
+    (type_identifier)
+    (trait_body
+      (effect_operation
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (self_type))
+          (parameter
+            (identifier)
+            (self_type)))
+        (primitive_type))))
+  (extern_declaration
+    (string_literal
+      (string_content))
+    (function_signature
+      (identifier)
+      (parameter_list)
+      (primitive_type)))
+  (type_declaration
+    (type_identifier)
+    (tuple_type
+      (labeled_type_field
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))))
+      (labeled_type_field
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))))
+      (labeled_type_field
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (named_type
+              (type_path
+                (type_identifier)))))
+        (type_identifier))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (named_type
+      (type_path
+        (type_identifier)))
+    (effect_clause
+      (type_path
+        (type_identifier))
+      (type_path
+        (type_identifier))
+      (type_arguments
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (contract_clause
+      (literal
+        (boolean_literal)))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (literal
+            (byte_literal))))
+      (as_expression
+        (as_expression
+          (as_expression
+            (identifier)
+            (primitive_type))
+          (primitive_type))
+        (primitive_type))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))))
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier)))))
+    (named_type
+      (type_path
+        (type_identifier)))
+    (block
+      (call_expression
+        (type_identifier)
+        (argument_list
+          (labeled_argument
+            (identifier)
+            (path_expression
+              (type_identifier)
+              (type_identifier)))
+          (labeled_argument
+            (identifier)
+            (identifier))
+          (labeled_argument
+            (identifier)
+            (call_expression
+              (type_identifier)
+              (argument_list
+                (identifier))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (expression_statement
+          (if_expression
+            (binary_expression
+              (identifier)
+              (literal
+                (integer_literal)))
+            (block
+              (statement
+                (return_statement
+                  (literal
+                    (integer_literal))))))))
+      (identifier)))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (primitive_type)))))
+    (named_type
+      (type_path
+        (type_identifier))
+      (type_arguments
+        (primitive_type)))
+    (block
+      (statement
+        (let_statement
+          (identifier)
+          (handle_expression
+            (block
+              (call_expression
+                (path_expression
+                  (identifier)
+                  (identifier))
+                (argument_list
+                  (identifier)
+                  (literal
+                    (integer_literal))
+                  (closure_expression
+                    (closure_parameters
+                      (closure_parameter
+                        (identifier)))
+                    (identifier)))))
+            (handler_block
+              (handler_arm
+                (type_identifier)
+                (identifier)
+                (handler_parameters
+                  (identifier))
+                (block
+                  (call_expression
+                    (identifier)
+                    (argument_list
+                      (unit_expression)))))))))
+      (identifier)))
+  (test_declaration
+    (string_literal
+      (string_content))
+    (block
+      (statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (literal
+                (boolean_literal)))))))))
+
+================================================================================
+Inline module with use and const, effect alias
+================================================================================
+
+mod primes {
+  use std::collections::bitset;
+
+  const LIMIT: usize = 10;
+
+  type Sieve = (bits: BitSet, size: usize);
+
+  fn isqrt(n: usize) -> usize {
+    if n < 2 { n } else { n }
+  }
+}
+
+effect Io = Console + Fs;
+
+---
+
+(source_file
+  (mod_declaration
+    (identifier)
+    (mod_body
+      (use_declaration
+        (identifier)
+        (identifier)
+        (identifier))
+      (const_declaration
+        (type_identifier)
+        (primitive_type)
+        (literal
+          (integer_literal)))
+      (type_declaration
+        (type_identifier)
+        (tuple_type
+          (labeled_type_field
+            (identifier)
+            (named_type
+              (type_path
+                (type_identifier))))
+          (labeled_type_field
+            (identifier)
+            (primitive_type))))
+      (function_declaration
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (primitive_type)))
+        (primitive_type)
+        (block
+          (if_expression
+            (binary_expression
+              (identifier)
+              (literal
+                (integer_literal)))
+            (block
+              (identifier))
+            (block
+              (identifier)))))))
+  (effect_declaration
+    (type_identifier)
+    (effect_alias
+      (named_type
+        (type_path
+          (type_identifier)))
+      (named_type
+        (type_path
+          (type_identifier))))))
