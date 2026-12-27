@@ -417,9 +417,16 @@ export default grammar({
 
     statement: $ => choice(
       $.let_statement,
+      $.guard_statement,
       $.function_declaration,
       $.return_statement,
       $.expression_statement,
+    ),
+
+    guard_statement: $ => seq(
+      'guard',
+      field('condition', $._expression),
+      ';',
     ),
 
     return_statement: $ => seq(

@@ -1,0 +1,103 @@
+================================================================================
+Guard statements inside blocks and traversal lambdas
+================================================================================
+
+fn classify(x: i64) -> i64 {
+  guard x > 0;
+  x
+}
+
+fn early(names: Vec[String]) -> i64 {
+  names.fold(0, |acc, name| {
+    guard name != "";
+    acc + 1
+  })
+}
+
+fn multi(ready: bool, count: usize) -> i64 {
+  guard ready && count > 0;
+  guard !ready;
+  1
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (guard_statement
+          (binary_expression
+            (identifier)
+            (literal
+              (integer_literal)))))
+      (identifier)))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (named_type
+          (type_path
+            (type_identifier))
+          (type_arguments
+            (named_type
+              (type_path
+                (type_identifier)))))))
+    (primitive_type)
+    (block
+      (call_expression
+        (field_expression
+          (identifier)
+          (identifier))
+        (argument_list
+          (literal
+            (integer_literal))
+          (closure_expression
+            (closure_parameters
+              (closure_parameter
+                (identifier))
+              (closure_parameter
+                (identifier)))
+            (block
+              (statement
+                (guard_statement
+                  (binary_expression
+                    (identifier)
+                    (literal
+                      (string_literal)))))
+              (binary_expression
+                (identifier)
+                (literal
+                  (integer_literal)))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (statement
+        (guard_statement
+          (binary_expression
+            (identifier)
+            (binary_expression
+              (identifier)
+              (literal
+                (integer_literal))))))
+      (statement
+        (guard_statement
+          (unary_expression
+            (identifier))))
+      (literal
+        (integer_literal)))))

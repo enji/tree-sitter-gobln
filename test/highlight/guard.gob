@@ -1,0 +1,39 @@
+    fn classify(x: i64) -> i64 {
+//  ^^ @keyword.function
+//     ^^^^^^^^ @function
+//              ^ @variable.parameter
+//                 ^^^ @type.builtin
+//                      ^^ @operator
+        guard x > 0;
+//      ^^^^^ @keyword
+//            ^ @variable
+//              ^ @operator
+//                ^ @number
+//                 ^ @punctuation.delimiter
+        x
+    }
+
+    fn check(name: String, flag: bool) -> i64 {
+//  ^^ @keyword.function
+//     ^^^^^ @function
+//           ^^^^ @variable.parameter
+//                 ^^^^^^ @type
+//                         ^^^^ @variable.parameter
+//                               ^^^^ @type.builtin
+        guard flag && name != "";
+//      ^^^^^ @keyword
+//            ^^^^ @variable
+//                 ^^ @operator
+//                    ^^^^ @variable
+//                         ^^ @operator
+//                              ^ @punctuation.delimiter
+        guard name != "" || !flag;
+//      ^^^^^ @keyword
+//            ^^^^ @variable
+//                 ^ @operator
+//                 ^^ @operator
+//                       ^^ @operator
+//                           ^^^^ @variable
+//                               ^ @punctuation.delimiter
+        1
+    }

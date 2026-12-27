@@ -57,6 +57,7 @@
 [
   "let"
   "pub"
+  "guard"
   "const"
   "impl"
   "for"

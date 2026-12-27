@@ -35,6 +35,7 @@
 
 [
   (let_statement)
+  (guard_statement)
   (const_declaration)
   (type_declaration)
   (effect_alias)
@@ -59,6 +60,9 @@
   "|" @indent.branch @indent.end .)
 
 (let_statement
+  ";" @indent.end)
+
+(guard_statement
   ";" @indent.end)
 
 (const_declaration
