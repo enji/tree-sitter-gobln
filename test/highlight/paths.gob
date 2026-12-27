@@ -3,6 +3,7 @@
 //      ^^^ @module
 //         ^^ @punctuation.delimiter
 //           ^^^^ @module
+//               ^^ @punctuation.delimiter
 //                 ^^ @type
 //                    ^^ @keyword.operator
 //                       ^ @type
@@ -14,14 +15,38 @@
 //                        ^ @operator
 //                          ^^^ @number.float
 //                              ^ @operator
-//                                ^^^^ @variable
+//                                ^^^^ @module
 //                                    ^^ @punctuation.delimiter
 //                                      ^^ @type
+//                                           ^^^^ @module
+//                                                 ^^ @type
 
     fn paths(x: i64) -> i64 {
 //  ^^ @keyword.function
 //     ^^^^^ @function
 //           ^ @variable.parameter
+//              ^^^ @type.builtin
+//                   ^^ @operator
+        let a = std::math::PI;
+//      ^^^ @keyword
+//          ^ @variable
+//              ^^^ @module
+//                 ^^ @punctuation.delimiter
+//                   ^^^^ @module
+//                       ^^ @punctuation.delimiter
+//                         ^^ @type
+        let b = math::PI;
+//      ^^^ @keyword
+//          ^ @variable
+//              ^^^^ @module
+//                  ^^ @punctuation.delimiter
+//                    ^^ @type
+        let c = ErrorKind::Other;
+//      ^^^ @keyword
+//          ^ @variable
+//              ^^^^^^^^^ @type
+//                       ^^ @punctuation.delimiter
+//                         ^^^^^ @type
         let pq = PriorityQueue::new[String]();
 //      ^^^ @keyword
 //          ^^ @variable
@@ -32,16 +57,21 @@
 //                                  ^^^^^^ @type
 //                                        ^ @punctuation.bracket
         let vec = vec::new[i64]();
+//      ^^^ @keyword
 //          ^^^ @variable
+//                ^^^ @module
 //                   ^^ @punctuation.delimiter
 //                     ^^^ @variable
 //                         ^^^ @type.builtin
         let dot = x.(util::helper)();
+//      ^^^ @keyword
 //          ^^^ @variable
 //                ^ @variable
 //                 ^ @punctuation.delimiter
+//                  ^ @punctuation.bracket
 //                   ^^^^ @module
 //                       ^^ @punctuation.delimiter
 //                         ^^^^^^ @function.call
+//                               ^ @punctuation.bracket
         x
     }

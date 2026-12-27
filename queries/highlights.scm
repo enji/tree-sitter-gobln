@@ -220,6 +220,14 @@
   .
   (type_identifier))
 
+; Only non-final lowercase segments of a path are modules (`math::PI`,
+; `std::math::PI`); type segments and trailing call names stay untouched.
+(path_expression
+  (identifier) @module
+  .
+  "::"
+  (#set! priority 101))
+
 ; --- Fields & Members ---
 
 (labeled_type_field

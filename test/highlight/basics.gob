@@ -82,7 +82,7 @@
         let path = math::new[String]();
 //      ^^^ @keyword
 //          ^^^^ @variable
-//                 ^^^^ @variable
+//                 ^^^^ @module
 //                     ^^ @punctuation.delimiter
 //                       ^^^ @variable
 //                          ^ @punctuation.bracket
