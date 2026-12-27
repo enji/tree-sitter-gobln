@@ -1,0 +1,71 @@
+================================================================================
+Visibility modifier pub on fn, type, enum, const, and effect
+================================================================================
+
+pub fn exported(x: i64) -> i64 {
+  x
+}
+
+pub type Pair = (left: i64, right: i64);
+
+pub enum Kind {
+  Other,
+}
+
+pub const LIMIT: usize = 10;
+
+pub effect Io = Console + Fs;
+
+fn private(x: i64) -> i64 {
+  x
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (identifier)))
+  (type_declaration
+    (type_identifier)
+    (tuple_type
+      (labeled_type_field
+        (identifier)
+        (primitive_type))
+      (labeled_type_field
+        (identifier)
+        (primitive_type))))
+  (enum_declaration
+    (type_identifier)
+    (enum_body
+      (enum_variant
+        (type_identifier))))
+  (const_declaration
+    (type_identifier)
+    (primitive_type)
+    (literal
+      (integer_literal)))
+  (effect_declaration
+    (type_identifier)
+    (effect_alias
+      (named_type
+        (type_path
+          (type_identifier)))
+      (named_type
+        (type_path
+          (type_identifier)))))
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (primitive_type)))
+    (primitive_type)
+    (block
+      (identifier))))

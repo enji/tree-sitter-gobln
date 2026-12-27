@@ -6512,6 +6512,10 @@
     "named": false
   },
   {
+    "type": "pub",
+    "named": false
+  },
+  {
     "type": "requires",
     "named": false
   },

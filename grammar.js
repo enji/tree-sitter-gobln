@@ -127,6 +127,7 @@ export default grammar({
     ),
 
     effect_declaration: $ => seq(
+      optional('pub'),
       'effect',
       field('name', $.type_identifier),
       optional(field('type_parameters', $.type_parameters)),
@@ -212,6 +213,7 @@ export default grammar({
     ),
 
     function_declaration: $ => seq(
+      optional('pub'),
       'fn',
       field('name', $.identifier),
       optional(field('type_parameters', $.type_parameters)),
@@ -228,6 +230,7 @@ export default grammar({
     ),
 
     const_declaration: $ => seq(
+      optional('pub'),
       'const',
       field('name', $.type_identifier),
       ':',
@@ -257,6 +260,7 @@ export default grammar({
     ),
 
     type_declaration: $ => seq(
+      optional('pub'),
       'type',
       field('name', $.type_identifier),
       optional(field('type_parameters', $.type_parameters)),
@@ -267,6 +271,7 @@ export default grammar({
     ),
 
     enum_declaration: $ => seq(
+      optional('pub'),
       'enum',
       field('name', $.type_identifier),
       optional(field('type_parameters', $.type_parameters)),

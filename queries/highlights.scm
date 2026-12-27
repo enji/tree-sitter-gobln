@@ -56,6 +56,7 @@
 
 [
   "let"
+  "pub"
   "const"
   "impl"
   "for"

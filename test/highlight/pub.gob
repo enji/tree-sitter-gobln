@@ -1,0 +1,39 @@
+    pub fn exported(x: i64) -> i64 {
+//  ^^^ @keyword
+//      ^^ @keyword.function
+//         ^^^^^^^^ @function
+//                  ^ @variable.parameter
+//                     ^^^ @type.builtin
+//                          ^^ @operator
+        x
+    }
+
+    pub type Pair = (left: i64, right: i64);
+//  ^^^ @keyword
+//      ^^^^ @keyword.type
+//           ^^^^ @type.definition
+//                   ^^^^ @variable.member
+//                         ^^^ @type.builtin
+
+    pub enum Kind {
+//  ^^^ @keyword
+//      ^^^^ @keyword.type
+//           ^^^^ @type.definition
+        Other,
+//      ^^^^^ @constructor
+    }
+
+    pub const LIMIT: usize = 10;
+//  ^^^ @keyword
+//      ^^^^^ @keyword
+//            ^^^^^ @constant
+//                   ^^^^^ @type.builtin
+//                         ^ @operator
+//                           ^^ @number
+
+    pub effect Io = Console + Fs;
+//  ^^^ @keyword
+//      ^^^^^^ @keyword
+//             ^^ @type
+//                  ^^^^^^^ @type
+//                            ^^ @type
