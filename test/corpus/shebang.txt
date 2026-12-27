@@ -1,0 +1,47 @@
+================================================================================
+Shebang at the very start of a file
+================================================================================
+#!/usr/bin/env -S gob run
+
+fn main() {
+  println("hi");
+}
+
+---
+
+(source_file
+  (shebang)
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (statement
+        (expression_statement
+          (call_expression
+            (identifier)
+            (argument_list
+              (literal
+                (string_literal
+                  (string_content))))))))))
+
+================================================================================
+Hash-bang after the first item is not a shebang
+================================================================================
+
+fn main() {}
+
+#!/usr/bin/env gob
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (block))
+  (ERROR
+    (UNEXPECTED '#')
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)))

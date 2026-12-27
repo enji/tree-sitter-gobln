@@ -79,6 +79,7 @@
 [
   (line_comment)
   (block_comment)
+  (shebang)
 ] @indent.auto
 
 [

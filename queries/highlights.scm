@@ -2,6 +2,7 @@
 
 (line_comment) @comment
 (block_comment) @comment
+(shebang) @comment
 
 ((line_comment) @comment.documentation
   (#lua-match? @comment.documentation "^///[^/]"))

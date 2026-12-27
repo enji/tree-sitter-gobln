@@ -67,7 +67,7 @@ export default grammar({
   ],
 
   rules: {
-    source_file: $ => repeat($._item),
+    source_file: $ => seq(optional($.shebang), repeat($._item)),
 
     _item: $ => choice(
       $.use_declaration,
@@ -83,6 +83,9 @@ export default grammar({
       $.extern_declaration,
       $.test_declaration,
     ),
+
+    // Shebang is only valid as the very first token of the file (byte offset 0).
+    shebang: $ => token.immediate(seq('#!', /[^\n]*/)),
 
     // --- Imports ---
     use_declaration: $ => seq(

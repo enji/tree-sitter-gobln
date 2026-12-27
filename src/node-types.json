@@ -5521,6 +5521,10 @@
           "named": true
         },
         {
+          "type": "shebang",
+          "named": true
+        },
+        {
           "type": "test_declaration",
           "named": true
         },
@@ -6733,6 +6737,10 @@
   },
   {
     "type": "self_type",
+    "named": true
+  },
+  {
+    "type": "shebang",
     "named": true
   },
   {

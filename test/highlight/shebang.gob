@@ -1,0 +1,11 @@
+#!/usr/bin/env -S gob run
+// <- @comment
+
+    fn main() {
+//  ^^ @keyword.function
+//     ^^^^ @function
+//         ^ @punctuation.bracket
+        println("hi");
+//      ^^^^^^^ @function.call
+//              ^ @string
+    }
