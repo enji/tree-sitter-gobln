@@ -30,7 +30,7 @@ Register `gobln` inside a `User TSUpdate` autocmd **before** calling `require("n
 						queries = "queries",
 
 						-- Or install directly from Git (when the repository is accessible):
-						-- url = "[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)",
+						-- url = "https://github.com/enji/tree-sitter-gobln",
 						-- branch = "main",
 						-- queries = "queries",
 					},
