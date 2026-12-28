@@ -1,191 +1,120 @@
 
-# Manual Installation for Neovim
+# Neovim Setup (`nvim-treesitter`, `main` branch)
 
-This guide covers installing this parser and its highlight queries manually using Neovim's built-in Tree-sitter support (no `nvim-treesitter` plugin required).
+This guide covers using `tree-sitter-gobln` with [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) on the **`main` branch** (not the legacy `master` branch, where `get_parser_configs()` was defined).
 
 ## Prerequisites
 
-- **Neovim** with built-in Tree-sitter support (generally **0.10 or later**)
-- **C compiler** (`gcc`, `clang`, or `cc`)
-- **Git**
-- **Tree-sitter CLI** (optional; required only if using `tree-sitter build` or regenerating `src/parser.c`)
+- Neovim with Tree-sitter support
+- `nvim-treesitter` tracking `branch = "main"`
+- `tree-sitter-cli` installed and available on `PATH` (for generating/building from `grammar.js`)
+- A C compiler (`cc` / `gcc` / `clang`)
 
-## 1. Clone the Repository
+## Quick Setup (`lazy.nvim`)
 
-```sh
-git clone https://github.com/enji/tree-sitter-gobln.git
-cd tree-sitter-gobln
-```
-
-Verify that `src/parser.c` and `queries/` exist in the repository root.
-
-## 2. Compile the Parser
-
-Create a `parser/` directory and build the shared library using either option below.
-
-### Option A: Tree-sitter CLI (recommended)
-
-```sh
-mkdir -p parser
-tree-sitter build -o parser/gobln.so
-```
-
-On Windows, use `parser/gobln.dll` instead of `parser/gobln.so`. The CLI compiles `src/scanner.c` automatically if it exists.
-
-### Option B: C compiler directly (Linux / macOS)
-
-```sh
-mkdir -p parser
-cc -o parser/gobln.so -shared src/parser.c -fPIC -O2 -Isrc
-```
-
-If the repository includes `src/scanner.c`, append it to the command:
-
-```sh
-cc -o parser/gobln.so -shared src/parser.c src/scanner.c -fPIC -O2 -Isrc
-```
-
-Verify that `parser/gobln.so` (or `parser/gobln.dll` on Windows) was created:
-
-```sh
-ls -l parser/
-```
-
-## 3. Install the Parser and Queries
-
-Neovim searches its `runtimepath` for `parser/<lang>.so` (or `.dll`) and `queries/<lang>/*.scm`.
-
-> **Note:** In a standard Tree-sitter repository, query files live directly under `queries/` (for example, `queries/highlights.scm`). When installing manually into Neovim, they must be placed under `queries/gobln/` so Neovim can discover them.
-
-On Linux and macOS, install into Neovim's standard `site/` data directory:
-
-```sh
-NVIM_SITE="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site"
-mkdir -p "$NVIM_SITE/parser" "$NVIM_SITE/queries"
-
-# Copy the compiled parser library
-cp parser/gobln.so "$NVIM_SITE/parser/gobln.so"
-
-# Symlink query files (recommended for local development)
-# Remove "$NVIM_SITE/queries/gobln" first if it already exists as a real directory.
-ln -sfn "$(pwd)/queries" "$NVIM_SITE/queries/gobln"
-
-# Or copy instead of symlinking:
-# cp -r queries "$NVIM_SITE/queries/gobln"
-```
-
-On Windows (or if using a custom `XDG_DATA_HOME`), check your Neovim data directory path by running:
-
-```vim
-:lua print(vim.fn.stdpath("data"))
-```
-
-Then copy `parser/gobln.dll` into `<data-dir>\site\parser\` and copy the `queries/` directory to `<data-dir>\site\queries\gobln\`.
-
-Verify the installed paths:
-
-```sh
-ls -l "$NVIM_SITE/parser/gobln.so" "$NVIM_SITE/queries/gobln/"
-```
-
-## 4. Configure Neovim
-
-Add the following to your `init.lua` (or a dedicated module loaded on startup):
+Register `gobln` inside a `User TSUpdate` autocmd **before** calling `require("nvim-treesitter").install(...)` so the custom parser definition is already loaded during install/update.
 
 ```lua
--- Needed only if Neovim does not already recognize the file extension
-vim.filetype.add({
-  extension = {
-    gob = "gobln",
-  },
-})
+{
+	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
+	build = ":TSUpdate",
+	init = function()
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "TSUpdate",
+			callback = function()
+				require("nvim-treesitter.parsers").gobln = {
+					install_info = {
+						-- Local checkout (recommended while developing the grammar):
+						path = vim.fn.expand("/path/to/tree-sitter-gobln"),
+						queries = "queries",
 
--- Needed only if the parser name differs from the Neovim filetype
-vim.treesitter.language.register("gobln", "gobln")
+						-- Or install directly from Git (when the repository is accessible):
+						-- url = "[https://github.com/enji/tree-sitter-gobln](https://github.com/enji/tree-sitter-gobln)",
+						-- branch = "main",
+						-- queries = "queries",
+					},
+				}
+			end,
+		})
+	end,
+	config = function()
+		local ensure_installed = {
+			-- your other parsers...
+			"gobln",
+		}
 
--- Enable Tree-sitter highlighting when opening matching files
+		vim.filetype.add({
+			extension = {
+				gob = "gobln",
+				gobln = "gobln",
+			},
+		})
+
+		local installed = require("nvim-treesitter.config").get_installed()
+		local missing = vim.tbl_filter(function(p)
+			return not vim.tbl_contains(installed, p)
+		end, ensure_installed)
+		if #missing > 0 then
+			require("nvim-treesitter").install(missing)
+		end
+
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = ensure_installed,
+			callback = function(args)
+				vim.treesitter.start(args.buf)
+			end,
+		})
+
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = ensure_installed,
+			callback = function(args)
+				vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end,
+		})
+	end,
+}
+```
+
+### Local Development Note
+
+When using `install_info.path`, run `tree-sitter generate` in the root of `tree-sitter-gobln` after editing `grammar.js` if `src/parser.c` is not already up to date, then update the parser in Neovim:
+
+```vim
+:TSUpdate gobln
+```
+
+After restarting Neovim (or reloading the buffer), `gobln` picks up the rebuilt parser and queries from `queries/`.
+
+## Optional: Folding
+
+`tree-sitter-gobln` ships `queries/folds.scm`. To enable Tree-sitter folding for Gobln buffers:
+
+```lua
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "gobln",
-  callback = function(args)
-    vim.treesitter.start(args.buf, "gobln")
-  end,
+	pattern = "gobln",
+	callback = function()
+		vim.wo.foldmethod = "expr"
+		vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+	end,
 })
 ```
 
-Restart Neovim after saving your configuration.
+## Note on Filetype Registration
 
-## 5. Verify the Installation
+Because both the filetype name and parser name are `gobln`, `vim.treesitter.language.register("gobln", "gobln")` is unnecessary, and a single `FileType` autocmd covering `ensure_installed` is enough to attach highlighting.
 
-Open a `.gob` file in Neovim and run the following commands:
+## Verification
 
-1. Check overall Tree-sitter health:
+Open a `.gob` (or `.gobln`) file and check:
 
-   ```vim
-   :checkhealth vim.treesitter
-   ```
-
-2. Confirm which parser binary Neovim loads (the first path listed typically takes precedence):
-
-   ```vim
-   :lua print(vim.inspect(vim.api.nvim_get_runtime_file("parser/gobln.so", true)))
-   ```
-
-3. Inspect loaded parser metadata (including its ABI version):
-
-   ```vim
-   :lua print(vim.inspect(vim.treesitter.language.inspect("gobln")))
-   ```
-
-4. Open the syntax tree and inspect highlight captures under the cursor:
-
-   ```vim
-   :InspectTree
-   :Inspect
-   ```
-
-## Updating
-
-From the cloned repository directory:
-
-```sh
-git pull
-tree-sitter build -o parser/gobln.so
-cp parser/gobln.so "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/parser/gobln.so"
-```
-
-If you copied `queries/` instead of symlinking it, replace `"$NVIM_SITE/queries/gobln"` with the updated directory as well, then restart Neovim.
-
-## Uninstalling
-
-Remove the installed parser and queries:
-
-```sh
-NVIM_SITE="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site"
-rm -f "$NVIM_SITE/parser/gobln.so"
-rm -rf "$NVIM_SITE/queries/gobln"
-```
-
-Then remove the Lua configuration snippet added in Step 4.
+- `:InspectTree` — opens the live syntax tree for the buffer (replaces legacy `:TSPlaygroundToggle`)
+- `:Inspect` — shows the Tree-sitter capture group and highlight group under the cursor
+- `:EditQuery` — interactively tests queries against the current buffer
+- `:checkhealth nvim-treesitter` — confirms the `gobln` parser and runtime environment
 
 ## Troubleshooting
 
-- **ABI version mismatch:** Recent `tree-sitter` CLI releases default to ABI 15, which older Neovim builds (such as 0.10 or earlier) may fail to load. Regenerate with ABI 14, rebuild, and copy the updated library:
-
-  ```sh
-  tree-sitter generate --abi 14
-  tree-sitter build -o parser/gobln.so
-  cp parser/gobln.so "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site/parser/gobln.so"
-  ```
-
-- **`:InspectTree` works, but there is no syntax highlighting:** Confirm Neovim can locate `highlights.scm` under `queries/gobln/` (not `queries/` directly):
-
-  ```vim
-  :lua print(vim.inspect(vim.api.nvim_get_runtime_file("queries/gobln/highlights.scm", true)))
-  ```
-
-  If this returns `{}`, verify your symlink or copy at `$NVIM_SITE/queries/gobln/highlights.scm`.
-
-- **Missing symbol or linker errors during manual compilation:** Check whether `src/scanner.c` exists in the repository and include it alongside `src/parser.c` in your `cc` command.
-
-- **Conflict with a bundled parser:** If Neovim ships a parser with the same name (for example, under `$VIMRUNTIME/parser/`), check the runtimepath lookup order in Step 5 to ensure your `site/parser/gobln.so` is listed first.
-
+- **Prompted for `src/grammar.js` during install/update:** Run `tree-sitter generate` from the `tree-sitter-gobln` repository root first so `src/` files exist, then re-run `:TSUpdate gobln`.
+- **Parser not found on first startup:** Ensure the `User TSUpdate` autocmd is registered inside `init` (or before `require("nvim-treesitter").install(missing)`), then run `:TSInstall gobln` or `:TSUpdate gobln`.
+- **Unexpected highlight color on a capture (e.g., `@constructor`):** Run `:verbose hi @constructor` (or the capture name shown by `:Inspect`). A colorscheme or config calling `vim.cmd("hi clear")` after highlights are linked can reset Tree-sitter groups back to Neovim defaults.
